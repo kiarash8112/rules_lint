@@ -1,5 +1,5 @@
 load("@jq.bzl//jq:jq.bzl", "jq_test")
-load("//tools/lint:linters.bzl", "golangci_lint_facts_test", "golangci_lint_test")
+load("//tools/lint:linters.bzl", "golangci_lint_facts_test", "golangci_lint_shared_facts_test", "golangci_lint_test")
 load(":machine_output.bzl", "machine_golangci_lint_facts_report")
 
 # golangci-lint flags the non-constant format string in hello.go (govet printf),
@@ -27,6 +27,20 @@ golangci_lint_facts_test(
 
 golangci_lint_facts_test(
     name = "golangci_lint_cross_package_facts_clean",
+    srcs = ["//test/analyzerfacts/clean"],
+    expected_exit_code = 0,
+)
+
+# Same checks with share_facts: relay's facts come from its own declared fact
+# store instead of being recomputed inside each root's lint action.
+golangci_lint_shared_facts_test(
+    name = "golangci_lint_shared_facts",
+    srcs = ["//test/analyzerfacts/consumer"],
+    expected_exit_code = 1,
+)
+
+golangci_lint_shared_facts_test(
+    name = "golangci_lint_shared_facts_clean",
     srcs = ["//test/analyzerfacts/clean"],
     expected_exit_code = 0,
 )

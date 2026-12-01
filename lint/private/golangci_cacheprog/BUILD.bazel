@@ -1,0 +1,8 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary")
+
+# GOLANGCI_LINT_CACHEPROG helper used by lint_golangci_lint_aspect(share_facts = True).
+go_binary(
+    name = "golangci_cacheprog",
+    srcs = ["main.go"],
+    visibility = ["//visibility:public"],
+)
